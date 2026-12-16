@@ -1,0 +1,64 @@
+- id: "A.8.2"
+  framework: iso27001-2022
+  paraphrase: "Limit and control who holds privileged access."
+  readiness: partial
+  evidence:
+    - signal: "Accounts holding admin or root roles, compared with an approved list"
+      source: "Identity provider and cloud IAM"
+    - signal: "Privileged sessions with no linked ticket or approval"
+      source: "Privileged access tool joined to ticketing system"
+  gaps: [JUDGMENT, NO-THRESHOLD]
+  why: "What counts as restricted enough is left to the organization, so a system can list privileged accounts but cannot say whether the number is right."
+  restatement: "Every privileged account is on an approved list with an owner and an expiry, standing admin access is zero outside break-glass accounts, checked hourly."
+
+- id: "A.8.5"
+  framework: iso27001-2022
+  paraphrase: "Use secure authentication methods suited to the access being granted."
+  readiness: partial
+  evidence:
+    - signal: "Accounts or apps that allow sign-in without multi-factor authentication"
+      source: "Identity provider policy and sign-in logs"
+    - signal: "Local or shared accounts outside single sign-on"
+      source: "Cloud IAM and application user lists"
+  gaps: [JUDGMENT]
+  why: "Secure and suited to the access are not defined, so the method itself is checkable but whether it is strong enough is a judgment."
+  restatement: "All interactive sign-ins go through single sign-on with phishing-resistant MFA, and no local accounts exist outside a named exception list, checked daily."
+
+- id: "A.8.8"
+  framework: iso27001-2022
+  paraphrase: "Find technical vulnerabilities, judge the exposure, and act on them."
+  readiness: partial
+  evidence:
+    - signal: "Open findings by severity and age"
+      source: "Vulnerability scanner"
+    - signal: "Assets with no scan result in the last 7 days"
+      source: "Asset inventory joined to scanner coverage"
+  gaps: [NO-THRESHOLD, JUDGMENT]
+  why: "No time limit for fixing is set, and evaluating exposure is a person's call, so open findings can be counted but not judged late."
+  restatement: "Every asset is scanned at least weekly, and critical findings are fixed within 15 days and high within 30, checked daily."
+
+- id: "A.8.13"
+  framework: iso27001-2022
+  paraphrase: "Keep and test backups of information, software and systems as the backup policy says."
+  readiness: partial
+  evidence:
+    - signal: "Systems in scope with no successful backup in the expected window"
+      source: "Backup platform job history"
+    - signal: "Date of the last successful restore test per system"
+      source: "Backup platform or ticketing system"
+  gaps: [DOC-EVIDENCE, PERIODIC]
+  why: "The requirement points to a policy for what and how often, and restore testing is a periodic event recorded in a report."
+  restatement: "Every in-scope system has a successful backup within its recovery point objective and a passed restore test in the last 90 days, checked daily."
+
+- id: "A.8.15"
+  framework: iso27001-2022
+  paraphrase: "Produce, keep, protect and review logs of activity, exceptions and faults."
+  readiness: partial
+  evidence:
+    - signal: "In-scope systems not sending logs to the central log store"
+      source: "Log platform source inventory"
+    - signal: "Log retention settings per source"
+      source: "Log platform configuration"
+  gaps: [SCOPE, JUDGMENT]
+  why: "Collection and retention are checkable, but which events to log and what review means are not defined."
+  restatement: "Every in-scope system sends authentication, admin and error events to the central store with at least 12 months retention, and missing sources alert within 1 hour."
